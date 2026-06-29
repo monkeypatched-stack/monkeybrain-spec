@@ -1,0 +1,108 @@
+global:
+  imageRegistry: ""
+  imagePullPolicy: IfNotPresent
+
+mongodb:
+  enabled: true
+  auth:
+    rootPassword: "rootpassword"
+    databases: ["demo"]
+
+redis:
+  enabled: true
+  auth:
+    enabled: false
+
+serviceDefaults:
+  image:
+    registry: ""
+    repository: monkeybrain
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+services:
+  auth:
+    enabled: true
+    port: 8010
+  assets:
+    enabled: true
+    port: 8011
+  customers:
+    enabled: true
+    port: 8012
+  events:
+    enabled: true
+    port: 8013
+  facilities:
+    enabled: true
+    port: 8014
+  floor-layout:
+    enabled: true
+    port: 8015
+  inventory:
+    enabled: true
+    port: 8016
+  iot:
+    enabled: true
+    port: 8017
+  orders:
+    enabled: true
+    port: 8018
+  pm:
+    enabled: true
+    port: 8019
+  procurement:
+    enabled: true
+    port: 8020
+  products:
+    enabled: true
+    port: 8021
+  shipping:
+    enabled: true
+    port: 8022
+  shifts:
+    enabled: true
+    port: 8023
+  suppliers:
+    enabled: true
+    port: 8024
+  taxonomy:
+    enabled: true
+    port: 8025
+  process-definition:
+    enabled: true
+    port: 8000
+  workorders:
+    enabled: true
+    port: 8027
+  changeover:
+    enabled: true
+    port: 8028
+  documents:
+    enabled: true
+    port: 8029
+  file:
+    enabled: true
+    port: 8030
+  module-control:
+    enabled: true
+    port: 8032
+  agentos:
+    enabled: true
+    port: 8031
+
+ingress:
+  enabled: false
+  className: nginx
+  hosts:
+    - host: monkeybrain.local
+      paths:
+        - path: /
+          pathType: Prefix
